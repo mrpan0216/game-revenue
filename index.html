@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#1e1238">
+    <title>房间游戏流水分成</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            background-color: #1e1238;
+            color: #ffffff;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+        .container {
+            width: 100%;
+            min-height: 100vh;
+            padding: 16px 12px;
+            padding-top: calc(env(safe-area-inset-top) + 16px);
+            padding-bottom: calc(env(safe-area-inset-bottom) + 30px);
+        }
+        .header-bg {
+            background: linear-gradient(180deg, #3d2866 0%, #1e1238 100%);
+            padding: 16px 12px;
+            margin: -16px -12px 16px -12px;
+            padding-top: calc(env(safe-area-inset-top) + 16px);
+        }
+        h1 {
+            color: #f0c851;
+            text-align: center;
+            font-size: 24px;
+            margin-bottom: 12px;
+            font-weight: 700;
+        }
+        .intro {
+            font-size: 14px;
+            color: #e0e0e0;
+            margin-bottom: 20px;
+            text-align: center;
+            line-height: 1.8;
+        }
+        .rule-table-wrapper {
+            width: 100%;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+            margin-bottom: 25px;
+        }
+        .rule-table {
+            width: 100%;
+            min-width: 400px;
+            border-collapse: separate;
+            border-spacing: 0;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.4);
+        }
+        .rule-table th {
+            background-color: #3d2866;
+            color: #f0c851;
+            padding: 10px 8px;
+            font-size: 12px;
+            font-weight: 600;
+            text-align: center;
+            white-space: nowrap;
+        }
+        .rule-table td {
+            background-color: #2a1b4a;
+            color: #ffffff;
+            padding: 10px 8px;
+            font-size: 12px;
+            text-align: center;
+            border-bottom: 1px solid #3d2866;
+            white-space: nowrap;
+        }
+        .rule-table tr:last-child td {
+            border-bottom: none;
+        }
+        h2 {
+            color: #f0c851;
+            font-size: 18px;
+            margin-bottom: 16px;
+            font-weight: 600;
+            padding-left: 4px;
+        }
+        .step {
+            margin-bottom: 25px;
+        }
+        .step h3 {
+            color: #ffffff;
+            font-size: 15px;
+            margin-bottom: 12px;
+            font-weight: 500;
+            padding-left: 4px;
+        }
+        .step img {
+            max-width: 90%;
+            width: 100%;
+            max-height: 250px;
+            border-radius: 10px;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.4);
+            display: block;
+            margin: 0 auto;
+            object-fit: contain;
+        }
+        .rule-list {
+            color: #e0e0e0;
+            font-size: 14px;
+            line-height: 2;
+            padding-left: 24px;
+            margin-bottom: 30px;
+        }
+        .rule-list li {
+            margin-bottom: 10px;
+        }
+        .rule-list li::marker {
+            color: #f0c851;
+            font-size: 12px;
+        }
+        .footer {
+            text-align: center;
+            color: #999999;
+            font-size: 15px;
+            margin-top: 30px;
+            line-height: 2;
+            padding: 16px 0;
+        }
+        .footer .highlight {
+            color: #f0c851;
+            font-weight: bold;
+            font-size: 18px;
+        }
+        @media screen and (min-width: 414px) {
+            h1 { font-size: 28px; }
+            .intro { font-size: 15px; }
+            h2 { font-size: 20px; }
+            .step h3 { font-size: 16px; }
+            .rule-list { font-size: 15px; }
+            .rule-table th, .rule-table td { font-size: 13px; padding: 12px 10px; }
+        }
+        @media screen and (min-width: 750px) {
+            .container { max-width: 750px; margin: 0 auto; }
+            h1 { font-size: 32px; }
+            .intro { font-size: 16px; }
+            h2 { font-size: 22px; }
+            .step h3 { font-size: 18px; }
+            .rule-list { font-size: 16px; }
+            .rule-table th, .rule-table td { font-size: 14px; padding: 14px 12px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header-bg">
+            <h1>房间游戏流水分成</h1>
+            <p class="intro">根据您房间的每周游戏流水，可获得对应的流水抽成，游戏流水越多获得收益越大！</p>
+        </div>
+        
+        <div class="rule-table-wrapper">
+            <table class="rule-table">
+                <thead>
+                    <tr>
+                        <th>等级</th>
+                        <th>房间游戏流水/周</th>
+                        <th>游戏流水：比索</th>
+                        <th>房间游戏流水收益</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>A</td>
+                        <td>100000000</td>
+                        <td>280000流水=60比索</td>
+                        <td>21429</td>
+                    </tr>
+                    <tr>
+                        <td>B</td>
+                        <td>10000000</td>
+                        <td>290000流水=60比索</td>
+                        <td>2069</td>
+                    </tr>
+                    <tr>
+                        <td>C</td>
+                        <td>4000000</td>
+                        <td>300000流水=60比索</td>
+                        <td>800</td>
+                    </tr>
+                    <tr>
+                        <td>D</td>
+                        <td>1000000</td>
+                        <td>310000流水=60比索</td>
+                        <td>194</td>
+                    </tr>
+                    <tr>
+                        <td>E</td>
+                        <td>400000</td>
+                        <td>320000流水=60比索</td>
+                        <td>75</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <h2>活动规则说明</h2>
+        <ul class="rule-list">
+            <li>房间内所有用户的游戏流水都会计入统计总额，包含主播本人在房间内产生的游戏流水。</li>
+            <li>流水统计周期为：每周一00:00至当周周日23:59:59。</li>
+            <li>所有统计时间均按照UTC+8（东八区）时区进行计算。</li>
+            <li>每周一00:00会自动清零上周的流水统计数据，开启新一周的流水统计。</li>
+            <li>我们会在每周完成数据统计后，为符合条件的房间发放对应的流水分成奖励。</li>
+        </ul>
+
+        <h2>如何查看我的房间游戏流水？</h2>
+        
+        <div class="step">
+            <h3>步骤1：点击房间页右上角的排行图标</h3>
+            <img src="https://aka.doubaocdn.com/s/BKMN1wXxjx?alice_filename=exported_img_v3_0210i_234a05d3-d726-4afe-8bc2-9a941e5408hu.jpeg" alt="步骤1">
+        </div>
+        
+        <div class="step">
+            <h3>步骤2：切换到Daily标签查看每日流水数据</h3>
+            <img src="https://aka.doubaocdn.com/s/0VVJ1wXxjx?alice_filename=exported_img_v3_0210i_c1898b9a-6cf7-4779-864c-f3a4f075e3hu.jpeg" alt="步骤2">
+        </div>
+        
+        <div class="step">
+            <h3>步骤3：切换到Weekly标签查看每周流水数据</h3>
+            <img src="https://aka.doubaocdn.com/s/ucfw1wXxjx?alice_filename=exported_img_v3_0210i_d8b2c137-5d65-4c61-a286-915e91ecc8hu.jpeg" alt="步骤3">
+        </div>
+
+        <div class="footer">
+            如有疑问可联系客服咨询：<br>
+            Telegram <span class="highlight">@hilaofficial001</span>
+        </div>
+    </div>
+</body>
+</html>
